@@ -1,0 +1,35 @@
+{
+  "appId": "com.labos.client",
+  "productName": "LabOS Client",
+  "directories": {
+    "output": "dist/client"
+  },
+  "files": [
+    "electron/client-main.js",
+    "electron/client-preload.js",
+    "electron/client-setup.html",
+    "electron/client-default.json",
+    "package.json"
+  ],
+  "extraMetadata": {
+    "main": "electron/client-main.js"
+  },
+  "win": {
+    "artifactName": "LabOS-Client-Setup-${version}.${ext}",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "LabOS Client"
+  }
+}

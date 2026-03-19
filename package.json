@@ -1,0 +1,34 @@
+{
+  "name": "labos",
+  "version": "2.0.0",
+  "author": "LabOS",
+  "description": "Lab Inventory Management System - Hospital Network",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "server:desktop": "electron .",
+    "client:desktop": "electron electron/client-main.js",
+    "prepare:client-default": "node scripts/prepare-client-default.js",
+    "restore:node-runtime": "npm rebuild better-sqlite3",
+    "build:server-win": "electron-builder --win nsis --config electron-builder.server.json && npm run restore:node-runtime",
+    "build:client-win": "npm run prepare:client-default && electron-builder --win nsis --config electron-builder.client.json && npm run restore:node-runtime",
+    "build:win": "npm run build:server-win && npm run build:client-win",
+    "package:downloads": "node scripts/prepare-download-site.js",
+    "build:release": "npm run build:win && npm run package:downloads"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^12.8.0",
+    "compression": "^1.7.4",
+    "cors": "^2.8.5",
+    "exceljs": "^4.4.0",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "pdfkit": "^0.14.0"
+  },
+  "devDependencies": {
+    "electron": "^40.6.0",
+    "electron-builder": "^26.8.1"
+  }
+}

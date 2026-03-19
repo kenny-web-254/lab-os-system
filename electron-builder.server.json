@@ -1,0 +1,48 @@
+{
+  "appId": "com.labos.server",
+  "productName": "LabOS Server",
+  "directories": {
+    "output": "dist/server"
+  },
+  "asarUnpack": [
+    "node_modules/better-sqlite3/**/*"
+  ],
+  "files": [
+    "electron/main.js",
+    "public/**/*",
+    "server.js",
+    "package.json",
+    "node_modules/**/*",
+    "!data/**/*",
+    "!dist/**/*",
+    "!download-site/**/*",
+    "!electron/client-main.js",
+    "!electron/client-preload.js",
+    "!electron/client-setup.html",
+    "!DISTRIBUTION_GUIDE.md",
+    "!SETUP_GUIDE.md",
+    "!START_SERVER.bat",
+    "!start_server.sh"
+  ],
+  "extraMetadata": {
+    "main": "electron/main.js"
+  },
+  "win": {
+    "artifactName": "LabOS-Server-Setup-${version}.${ext}",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "LabOS Server"
+  }
+}
